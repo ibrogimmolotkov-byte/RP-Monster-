@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06070d" />
+  <title>AnimeSoul 4.0 — Глобальная ИИ-энциклопедия характеров для AI Roleplay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Верхняя навигация -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-logo" data-route="home" aria-label="На главную AnimeSoul">
+        <span class="brand-mark">AS</span>
+        <span class="brand-text">Anime<span>Soul</span> <small style="font-size:0.68rem; color:var(--accent-blue); font-weight:700;">3.0</small></span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <button type="button" class="nav-btn active" data-route="home">Главная</button>
+        <button type="button" class="nav-btn" data-route="anime">Каталог аниме</button>
+        <button type="button" class="nav-btn" data-route="characters">Персонажи</button>
+        <button type="button" class="nav-btn" data-route="rp-studio">RP Studio</button>
+        <button type="button" class="nav-btn" data-route="rp">Генератор RP</button>
+        <button type="button" class="nav-btn" data-route="ai">Настройки ИИ</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" data-route="favorites" aria-label="Избранные персонажи">
+          <span>★ Избранное</span>
+          <span class="fav-badge" id="headerFavCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контейнер SPA -->
+  <main class="container main-content" id="appRoot" aria-live="polite"></main>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-primary);">AnimeSoul 4.0</strong> — глобальная русскоязычная ИИ-энциклопедия канонических характеров для AI Roleplay.
+      </div>
+      <div>
+        Каталог и HD-обложки: AniList API + Jikan. API-ключи хранятся в зашифрованном виде только на сервере.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Нижняя панель навигации для iPhone -->
+  <nav class="mobile-bottom-nav" aria-label="Мобильная навигация">
+    <button type="button" class="bottom-nav-item active" data-route="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Главная</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="anime">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Аниме</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="characters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span>Персонажи</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="rp-studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <span>RP Studio</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="rp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+      <span>RP</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+      <span>ИИ</span>
+    </button>
+  </nav>
+
+  <!-- Контейнер всплывающих уведомлений -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+
+  <!-- Модули данных, локализации, интеграций и логики -->
+  <script src="data/catalog-ru.js"></script>
+  <script src="data/characters.js"></script>
+  <script src="services/localization.js"></script>
+  <script src="services/anilist.js"></script>
+  <script src="services/backend.js"></script>
+  <script src="services/rp-studio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
